@@ -55,7 +55,70 @@ def to_num(s):
         return None
 
 
+def _fetch_tx_from_csv() -> dict | None:
+    """從期交所官網 CSV（futDataDown）抓取最新交易日台指期近／遠月結算價（更新比 OpenAPI 快）。"""
+    end_d = datetime.now(TPE).date()
+    start_d = end_d - timedelta(days=10)
+    body = urllib.parse.urlencode(
+        {
+            "down_type": "1",
+            "commodity_id": "TX",
+            "queryStartDate": start_d.strftime("%Y/%m/%d"),
+            "queryEndDate": end_d.strftime("%Y/%m/%d"),
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        TAIFEX_FUT_CSV,
+        data=body,
+        headers={"User-Agent": UA["User-Agent"]},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        txt = resp.read().decode("big5", errors="ignore")
+    if "<html" in txt.lower():
+        return None
+
+    by_date: dict[str, dict[str, float]] = {}
+    for row in csv.reader(io.StringIO(txt)):
+        if len(row) < 18:
+            continue
+        if row[1].strip() != "TX" or row[17].strip() != "一般":
+            continue
+        ym = row[2].strip()
+        if not re.fullmatch(r"\d{6}", ym):
+            continue
+        raw_dt = row[0].strip().replace("/", "")
+        if not re.fullmatch(r"\d{8}", raw_dt):
+            continue
+        p_settle = to_num(row[10])
+        p_close = to_num(row[6])
+        p = p_settle if (p_settle is not None and p_settle > 0) else p_close
+        if p is not None and p > 0:
+            by_date.setdefault(raw_dt, {})[ym] = p
+
+    for dt in sorted(by_date, reverse=True):
+        months = sorted(by_date[dt])
+        if len(months) >= 2:
+            near_m, far_m = months[0], months[1]
+            near_p, far_p = by_date[dt][near_m], by_date[dt][far_m]
+            return {
+                "date": dt,
+                "near_month": near_m,
+                "far_month": far_m,
+                "near_price": near_p,
+                "far_price": far_p,
+                "spread": round(far_p - near_p, 2),
+            }
+    return None
+
+
 def fetch_tx() -> dict:
+    try:
+        csv_res = _fetch_tx_from_csv()
+        if csv_res:
+            return csv_res
+    except Exception:
+        pass
+
     rows = get_json(TAIFEX_FUT)
     tx = [
         r for r in rows
@@ -141,8 +204,70 @@ def fetch_recent_spreads(near_month: str, far_month: str) -> dict:
     }
 
 
+def _fetch_institutional_from_csv() -> tuple[dict, dict] | None:
+    """從期交所官網 CSV（futContractsDateDown）抓取最新交易日外資與投信未平倉（更新比 OpenAPI 快）。"""
+    end_d = datetime.now(TPE).date()
+    start_d = end_d - timedelta(days=10)
+    body = urllib.parse.urlencode(
+        {
+            "queryStartDate": start_d.strftime("%Y/%m/%d"),
+            "queryEndDate": end_d.strftime("%Y/%m/%d"),
+            "commodityId": "TXF",
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        TAIFEX_INST_CSV,
+        data=body,
+        headers={"User-Agent": UA["User-Agent"]},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        txt = resp.read().decode("big5", errors="ignore")
+    if "<html" in txt.lower():
+        return None
+
+    by_date: dict[str, dict[str, dict]] = {}
+    for row in csv.reader(io.StringIO(txt)):
+        if len(row) < 14:
+            continue
+        if row[1].strip() != "臺股期貨":
+            continue
+        raw_dt = row[0].strip().replace("/", "")
+        if not re.fullmatch(r"\d{8}", raw_dt):
+            continue
+        item = row[2].strip()
+        oi_val = to_num(row[13])
+        if oi_val is None:
+            continue
+        net = int(oi_val)
+        if item == "外資及陸資":
+            by_date.setdefault(raw_dt, {})["foreign"] = {
+                "date": raw_dt,
+                "oi_net": net,
+                "net_short": max(0, -net),
+            }
+        elif item == "投信":
+            by_date.setdefault(raw_dt, {})["trust"] = {
+                "date": raw_dt,
+                "oi_net": net,
+                "net_long": max(0, net),
+            }
+
+    for dt in sorted(by_date, reverse=True):
+        entry = by_date[dt]
+        if "foreign" in entry and "trust" in entry:
+            return entry["foreign"], entry["trust"]
+    return None
+
+
 def fetch_institutional() -> tuple[dict, dict]:
-    """同時取得外資淨空單與投信淨多單（台指期未平倉）。"""
+    """同時取得外資淨空單與投信淨多單（台指期未平倉），優先使用更新較快的期交所官網 CSV。"""
+    try:
+        csv_res = _fetch_institutional_from_csv()
+        if csv_res:
+            return csv_res
+    except Exception:
+        pass
+
     rows = get_json(TAIFEX_INST)
     foreign = None
     trust = None

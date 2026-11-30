@@ -38,3 +38,18 @@ npx wrangler deploy
 2. 在「⚡ 盤中即時報價」卡片點 **⚙️ 設定 API**。
 3. 貼入剛剛取得的 Worker 網址並按 **儲存並抓取**，網址會自動儲存在瀏覽器中（也可直接打開 `你的網頁網址?api=https://tx-spread-live-proxy.xxx.workers.dev` 加書籤）。
 4. 勾選 **⚡ 盤中即時 (15s)**，盤中就會自動更新跨月價差、台指點位與五檔價差。
+
+---
+
+## 準時觸發盤後資料更新（Cron Trigger）
+
+這個 Worker 同時內建 `scheduled` 定時任務（週一～週五台灣時間 **15:35、17:35、19:35**），會準時呼叫 GitHub `workflow_dispatch` API 觸發 `update_data.yml`，徹底避開 GitHub Actions 免費版 `schedule` cron 動輒延遲數小時的問題。
+
+### 設定步驟（約 2 分鐘）
+1. 到 GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**：
+   - **Repository access**：選擇 `pilimesai/tx-calendar-spread-tool`
+   - **Repository permissions** → **Actions**：選 **Read and write**
+   - 產生並複製 Token。
+2. 在 Cloudflare Worker 設定密鑰 `GITHUB_TOKEN`：
+   - **CLI**：在 `worker/` 目錄執行 `npx wrangler secret put GITHUB_TOKEN` 貼上 Token，再執行 `npx wrangler deploy`。
+   - **網頁版**：進入 Worker → **Settings** → **Variables and Secrets** → 新增 Secret `GITHUB_TOKEN`；並在 **Triggers** → **Cron Triggers** 確認有 `35 7 * * 1-5`、`35 9 * * 1-5`、`35 11 * * 1-5`。

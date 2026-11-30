@@ -1,7 +1,7 @@
 // 執行：node --test tests/worker.test.mjs
 import test, { beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { clearCache, detectTaipeiSession, handleRequest } from "../worker/taifex-proxy.js";
+import { clearCache, detectTaipeiSession, handleRequest, triggerGitHubWorkflow } from "../worker/taifex-proxy.js";
 
 beforeEach(() => clearCache());
 
@@ -191,4 +191,50 @@ test("短時間內連續查詢同一合約與盤別命中快取", async () => {
   );
   assert.equal(r2.status, 200);
   assert.equal(fetchCalls, 2);
+});
+
+test("triggerGitHubWorkflow 缺少 GITHUB_TOKEN 時安全略過", async () => {
+  const result = await triggerGitHubWorkflow({}, async () => {
+    throw new Error("should not call fetch");
+  });
+  assert.equal(result.ok, false);
+  assert.match(result.error, /GITHUB_TOKEN/);
+});
+
+test("triggerGitHubWorkflow 正常發送 workflow_dispatch 並回傳 204 成功", async () => {
+  let seenUrl = "";
+  let seenOpts = null;
+  const result = await triggerGitHubWorkflow(
+    {
+      GITHUB_TOKEN: "ghp_test_token",
+      GITHUB_OWNER: "pilimesai",
+      GITHUB_REPO: "tx-calendar-spread-tool",
+      GITHUB_WORKFLOW: "update_data.yml",
+      GITHUB_REF: "main",
+    },
+    async (url, opts) => {
+      seenUrl = url;
+      seenOpts = opts;
+      return new Response(null, { status: 204 });
+    }
+  );
+  assert.equal(result.ok, true);
+  assert.equal(result.status, 204);
+  assert.equal(
+    seenUrl,
+    "https://api.github.com/repos/pilimesai/tx-calendar-spread-tool/actions/workflows/update_data.yml/dispatches"
+  );
+  assert.equal(seenOpts.method, "POST");
+  assert.equal(seenOpts.headers.Authorization, "Bearer ghp_test_token");
+  assert.deepEqual(JSON.parse(seenOpts.body), { ref: "main" });
+});
+
+test("triggerGitHubWorkflow 遇到 GitHub API 錯誤時回傳 ok=false", async () => {
+  const result = await triggerGitHubWorkflow(
+    { GITHUB_TOKEN: "bad_token" },
+    async () => new Response("Bad credentials", { status: 401 })
+  );
+  assert.equal(result.ok, false);
+  assert.equal(result.status, 401);
+  assert.match(result.error, /Bad credentials/);
 });

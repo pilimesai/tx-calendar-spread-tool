@@ -1,3 +1,20 @@
 name = "tx-spread-live-proxy"
 main = "taifex-proxy.js"
-compatibility_date = "2026-01-01"
+compatibility_date = "2026-11-30"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[triggers]
+# 台灣時間 15:35、17:35、19:35（UTC 07:35、09:35、11:35）週一～週五
+# 準時透過 GitHub workflow_dispatch 觸發盤後資料更新，避開 GitHub Actions cron 延遲
+crons = ["35 7 * * 1-5", "35 9 * * 1-5", "35 11 * * 1-5"]
+
+[vars]
+GITHUB_OWNER = "pilimesai"
+GITHUB_REPO = "tx-calendar-spread-tool"
+GITHUB_WORKFLOW = "update_data.yml"
+GITHUB_REF = "main"

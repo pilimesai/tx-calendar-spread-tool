@@ -304,8 +304,48 @@ export async function handleRequest(request, fetchImpl = fetch) {
   }
 }
 
+/** 透過 GitHub workflow_dispatch 準時觸發盤後資料更新 */
+export async function triggerGitHubWorkflow(env = {}, fetchImpl = fetch) {
+  const token = env.GITHUB_TOKEN;
+  if (!token) {
+    console.error(JSON.stringify({ event: "cron_trigger_skipped", reason: "missing_GITHUB_TOKEN" }));
+    return { ok: false, status: 0, error: "缺少 GITHUB_TOKEN 環境密鑰" };
+  }
+
+  const owner = env.GITHUB_OWNER || "pilimesai";
+  const repo = env.GITHUB_REPO || "tx-calendar-spread-tool";
+  const workflow = env.GITHUB_WORKFLOW || "update_data.yml";
+  const ref = env.GITHUB_REF || "main";
+
+  const url = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${workflow}/dispatches`;
+  const res = await fetchImpl(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "User-Agent": "tx-spread-live-proxy",
+      "X-GitHub-Api-Version": "2022-11-28",
+    },
+    body: JSON.stringify({ ref }),
+  });
+
+  if (res.status === 204 || res.ok) {
+    console.log(JSON.stringify({ event: "cron_trigger_ok", owner, repo, workflow, ref, status: res.status }));
+    return { ok: true, status: res.status };
+  }
+
+  const detail = await res.text().catch(() => "");
+  console.error(JSON.stringify({ event: "cron_trigger_failed", owner, repo, workflow, status: res.status, detail }));
+  return { ok: false, status: res.status, error: detail || `GitHub API HTTP ${res.status}` };
+}
+
 export default {
   fetch(request) {
     return handleRequest(request, fetch);
+  },
+  scheduled(controller, env, ctx) {
+    console.log(JSON.stringify({ event: "cron_fired", cron: controller?.cron, scheduledTime: controller?.scheduledTime }));
+    ctx.waitUntil(triggerGitHubWorkflow(env, fetch));
   },
 };
