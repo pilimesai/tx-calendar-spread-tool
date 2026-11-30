@@ -616,14 +616,47 @@
     markMarketStamp();
   }
 
-  async function fetchMarket() {
-    try {
-      const res = await fetch(`data/market.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(res.status);
-      market = await res.json();
-    } catch (_) {
-      market = null;
-    }
+  function normDateKey(d) {
+    return String(d || "").replace(/[^0-9]/g, "");
+  }
+
+  function mergeMarketData(staticData, liveEod) {
+    if (!staticData && !liveEod) return null;
+    const merged = staticData ? { ...staticData } : { errors: [] };
+    if (!liveEod || liveEod.ok === false) return merged;
+
+    const pickNewer = (key) => {
+      if (!liveEod[key]) return;
+      const curDt = normDateKey(merged[key]?.date);
+      const newDt = normDateKey(liveEod[key]?.date);
+      if (!curDt || (newDt && newDt >= curDt)) {
+        merged[key] = liveEod[key];
+      }
+    };
+    pickNewer("tx");
+    pickNewer("foreign");
+    pickNewer("trust");
+    pickNewer("taiex");
+    if (liveEod.generated_at) merged.generated_at = liveEod.generated_at;
+    return merged;
+  }
+
+  async function fetchMarket({ nocache = false } = {}) {
+    const staticPromise = fetch(`data/market.json?t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+
+    const eodUrl = liveApiUrl
+      ? `${liveApiUrl.replace(/\/+$/, "")}/eod${nocache ? "?nocache=1" : ""}`
+      : null;
+    const eodPromise = eodUrl
+      ? fetch(eodUrl, { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : null))
+          .catch(() => null)
+      : Promise.resolve(null);
+
+    const [staticData, liveEod] = await Promise.all([staticPromise, eodPromise]);
+    market = mergeMarketData(staticData, liveEod);
     renderMarket();
   }
 
@@ -852,7 +885,8 @@
 
     $("btn-apply-market").addEventListener("click", applyMarket);
     $("btn-refresh-market").addEventListener("click", async () => {
-      await fetchMarket();
+      await fetchMarket({ nocache: true });
+      if (market) syncMarketDerived();
       render();
     });
     $("btn-exit-sim").addEventListener("click", async () => {

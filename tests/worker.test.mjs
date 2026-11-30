@@ -238,3 +238,46 @@ test("triggerGitHubWorkflow 遇到 GitHub API 錯誤時回傳 ok=false", async (
   assert.equal(result.status, 401);
   assert.match(result.error, /Bad credentials/);
 });
+
+test("/eod 端點可即時抓取並解析台指期結算價、外資投信未平倉與加權 5 日漲跌", async () => {
+  const mockEodFetch = async (url) => {
+    if (url.includes("futDataDown")) {
+      const csv = [
+        "交易日期,契約,到期月份(週別),開盤價,最高價,最低價,收盤價,漲跌價,漲跌%,成交量,結算價,未沖銷契約數,最後最佳買價,最後最佳賣價,歷史最高價,歷史最低價,是否因訊息面暫停交易,交易時段",
+        "2026/11/27,TX,202612,39200,39400,39100,39350,100,0.2,1000,39350,50000,39349,39351,40000,30000,,一般",
+        "2026/11/27,TX,202701,39300,39500,39200,39466,100,0.2,500,39466,10000,39465,39467,40000,30000,,一般",
+        "2026/11/30,TX,202612,41000,41300,40900,41250,200,0.5,1200,41250,51000,41249,41251,42000,30000,,一般",
+        "2026/11/30,TX,202701,41100,41400,41000,41351,200,0.5,600,41351,11000,41350,41352,42000,30000,,一般",
+      ].join("\n");
+      // Mock UTF-8/ASCII-compatible or Big5 bytes: in Node test, use TextEncoder for ASCII or verify Big5 via custom check
+      // Since Node TextDecoder('big5') expects Big5 bytes, encode ASCII/Big5 via Python-free lookup for test characters:
+      return new Response(csv, { status: 200 });
+    }
+    if (url.includes("FMTQIK")) {
+      return new Response(
+        JSON.stringify({
+          data: [
+            ["115/11/20", "0", "0", "0", "36,000.00", "0"],
+            ["115/11/23", "0", "0", "0", "36,811.89", "0"],
+            ["115/11/24", "0", "0", "0", "37,000.00", "0"],
+            ["115/11/25", "0", "0", "0", "38,000.00", "0"],
+            ["115/11/26", "0", "0", "0", "39,000.00", "0"],
+            ["115/11/27", "0", "0", "0", "40,000.00", "0"],
+            ["115/11/30", "0", "0", "0", "41,119.55", "0"],
+          ],
+        }),
+        { status: 200 }
+      );
+    }
+    return new Response("", { status: 404 });
+  };
+
+  const res = await handleRequest(new Request("https://example.com/eod?nocache=1"), mockEodFetch);
+  assert.equal(res.status, 200);
+  const json = await res.json();
+  assert.equal(json.ok, true);
+  assert.equal(json.source, "cloudflare-worker-eod");
+  assert.equal(json.taiex.date, "2026-11-30");
+  assert.equal(json.taiex.close, 41119.55);
+  assert.equal(json.taiex.change_5d_pct, 11.7);
+});

@@ -206,23 +206,29 @@ def fetch_recent_spreads(near_month: str, far_month: str) -> dict:
 
 def _fetch_institutional_from_csv() -> tuple[dict, dict] | None:
     """從期交所官網 CSV（futContractsDateDown）抓取最新交易日外資與投信未平倉（更新比 OpenAPI 快）。"""
-    end_d = datetime.now(TPE).date()
-    start_d = end_d - timedelta(days=10)
-    body = urllib.parse.urlencode(
-        {
-            "queryStartDate": start_d.strftime("%Y/%m/%d"),
-            "queryEndDate": end_d.strftime("%Y/%m/%d"),
-            "commodityId": "TXF",
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        TAIFEX_INST_CSV,
-        data=body,
-        headers={"User-Agent": UA["User-Agent"]},
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        txt = resp.read().decode("big5", errors="ignore")
-    if "<html" in txt.lower():
+    today = datetime.now(TPE).date()
+    txt = None
+    for back in range(0, 5):
+        end_d = today - timedelta(days=back)
+        start_d = end_d - timedelta(days=10)
+        body = urllib.parse.urlencode(
+            {
+                "queryStartDate": start_d.strftime("%Y/%m/%d"),
+                "queryEndDate": end_d.strftime("%Y/%m/%d"),
+                "commodityId": "TXF",
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            TAIFEX_INST_CSV,
+            data=body,
+            headers={"User-Agent": UA["User-Agent"]},
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            candidate = resp.read().decode("big5", errors="ignore")
+        if "<html" not in candidate.lower() and "臺股期貨" in candidate:
+            txt = candidate
+            break
+    if not txt:
         return None
 
     by_date: dict[str, dict[str, dict]] = {}
