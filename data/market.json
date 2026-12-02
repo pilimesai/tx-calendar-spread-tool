@@ -1,20 +1,16 @@
 {
- "generated_at": "2026-11-30T22:36:51+08:00",
+ "generated_at": "2026-12-02T12:55:08+08:00",
  "errors": [],
  "tx": {
-  "date": "20261130",
+  "date": "20261201",
   "near_month": "202612",
   "far_month": "202701",
-  "near_price": 41250.0,
-  "far_price": 41351.0,
-  "spread": 101.0,
-  "ma10_spread": 128.3,
+  "near_price": 41536.0,
+  "far_price": 41650.0,
+  "spread": 114.0,
+  "ma10_spread": 124.0,
   "ma10_days": 10,
   "recent_spreads": [
-   {
-    "date": "2026-11-17",
-    "spread": 157.0
-   },
    {
     "date": "2026-11-18",
     "spread": 144.0
@@ -50,41 +46,41 @@
    {
     "date": "2026-11-30",
     "spread": 101.0
+   },
+   {
+    "date": "2026-12-01",
+    "spread": 114.0
    }
   ]
  },
  "foreign": {
-  "date": "20261130",
-  "oi_net": -109983,
-  "net_short": 109983
+  "date": "20261201",
+  "oi_net": -110584,
+  "net_short": 110584
  },
  "trust": {
-  "date": "20261130",
-  "oi_net": 106160,
-  "net_long": 106160,
-  "prev_20d_date": "2026-11-02",
-  "prev_20d_net_long": 89139,
-  "change_20d": 17021,
-  "change_20d_pct": 19.09,
+  "date": "20261201",
+  "oi_net": 106311,
+  "net_long": 106311,
+  "prev_20d_date": "2026-11-03",
+  "prev_20d_net_long": 86998,
+  "change_20d": 19313,
+  "change_20d_pct": 22.2,
   "trend_days": 20
  },
  "rate": {
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "source": "銀行公會 TAIBOR 1個月期",
   "taibor_1m": 1.604,
   "annual_rate_pct": 1.604
  },
  "taiex": {
-  "date": "2026-11-30",
-  "close": 41119.55,
-  "base_date": "2026-11-23",
-  "base_close": 36811.89,
-  "change_5d_pct": 11.7,
+  "date": "2026-12-01",
+  "close": 41540.04,
+  "base_date": "2026-11-24",
+  "base_close": 40122.35,
+  "change_5d_pct": 3.53,
   "recent_5d_changes": [
-   {
-    "date": "2026-11-24",
-    "change_5d_pct": 0.08
-   },
    {
     "date": "2026-11-25",
     "change_5d_pct": -4.97
@@ -100,34 +96,20 @@
    {
     "date": "2026-11-30",
     "change_5d_pct": 11.7
+   },
+   {
+    "date": "2026-12-01",
+    "change_5d_pct": 3.53
    }
   ]
  },
  "exdiv_meta": {
-  "taiex_close": 41119.55,
-  "total_market_cap_t": 128.919,
-  "divisor_b": 3.1352,
-  "constituent_count": 1097
+  "taiex_close": 41540.04,
+  "total_market_cap_t": 136.26,
+  "divisor_b": 3.2802,
+  "constituent_count": 1093
  },
  "exdiv": [
-  {
-   "date": "2026-11-27",
-   "code": "3706",
-   "name": "神達",
-   "type": "權",
-   "cash_dividend": 0.0,
-   "is_constituent": true,
-   "impact_points": 0.0
-  },
-  {
-   "date": "2026-11-30",
-   "code": "2543",
-   "name": "皇昌",
-   "type": "息",
-   "cash_dividend": 0.5,
-   "is_constituent": true,
-   "impact_points": 0.084
-  },
   {
    "date": "2026-12-01",
    "code": "00939",
@@ -160,7 +142,7 @@
    "code": "00946",
    "name": "群益科技高息成長",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.058,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -169,7 +151,7 @@
    "code": "00953B",
    "name": "群益優選非投等債",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.067,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -178,7 +160,7 @@
    "code": "00985B",
    "name": "群益ESG投等債0-5",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.053,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -198,7 +180,7 @@
    "type": "息",
    "cash_dividend": 0.624652,
    "is_constituent": true,
-   "impact_points": 0.04
+   "impact_points": 0.038
   },
   {
    "date": "2026-12-04",
@@ -216,7 +198,7 @@
    "type": "息",
    "cash_dividend": 0.199892,
    "is_constituent": true,
-   "impact_points": 0.015
+   "impact_points": 0.014
   },
   {
    "date": "2026-12-04",
@@ -225,7 +207,7 @@
    "type": "息",
    "cash_dividend": 0.141372,
    "is_constituent": true,
-   "impact_points": 0.037
+   "impact_points": 0.035
   },
   {
    "date": "2026-12-07",
@@ -261,7 +243,7 @@
    "type": "息",
    "cash_dividend": 1.0,
    "is_constituent": true,
-   "impact_points": 0.021
+   "impact_points": 0.02
   },
   {
    "date": "2026-12-08",
@@ -270,7 +252,7 @@
    "type": "息",
    "cash_dividend": 2.3,
    "is_constituent": true,
-   "impact_points": 0.088
+   "impact_points": 0.084
   },
   {
    "date": "2026-12-10",
@@ -288,7 +270,7 @@
    "type": "息",
    "cash_dividend": 7.000001,
    "is_constituent": true,
-   "impact_points": 57.899
+   "impact_points": 55.34
   },
   {
    "date": "2026-12-10",
@@ -297,7 +279,7 @@
    "type": "息",
    "cash_dividend": 3.0,
    "is_constituent": true,
-   "impact_points": 0.079
+   "impact_points": 0.075
   },
   {
    "date": "2026-12-10",
@@ -315,7 +297,7 @@
    "type": "權息",
    "cash_dividend": 0.386678,
    "is_constituent": true,
-   "impact_points": 0.008
+   "impact_points": 0.007
   },
   {
    "date": "2026-12-11",
@@ -336,9 +318,117 @@
    "impact_points": 0.0
   },
   {
+   "date": "2026-12-15",
+   "code": "00936",
+   "name": "台新永續高息中小",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-15",
+   "code": "00962",
+   "name": "台新AI優息動能",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00404A",
+   "name": "主動聯博動能50",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00730",
+   "name": "富邦臺灣優質高息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00881",
+   "name": "國泰台灣科技龍頭",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00896",
+   "name": "中信綠能及電動車",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00900",
+   "name": "富邦特選高股息30",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00915",
+   "name": "凱基優選高股息30",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
    "date": "2026-12-16",
    "code": "00919",
    "name": "群益台灣精選高息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00921",
+   "name": "兆豐龍頭等權重",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00926",
+   "name": "凱基全球菁英55",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00934",
+   "name": "中信成長高股息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00943",
+   "name": "兆豐電子高息等權",
    "type": "息",
    "cash_dividend": null,
    "is_constituent": false,
@@ -355,8 +445,134 @@
   },
   {
    "date": "2026-12-16",
+   "code": "00945B",
+   "name": "凱基美國非投等債",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00952",
+   "name": "凱基台灣AI50",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00961",
+   "name": "FT臺灣永續高息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00963",
+   "name": "中信全球高股息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00964",
+   "name": "中信亞太高股息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00971",
+   "name": "野村美國研發龍頭",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
    "code": "00972",
    "name": "野村日本動能高息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "009802",
+   "name": "富邦旗艦50",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "009803",
+   "name": "玉山市值動能50",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "009809",
+   "name": "富邦淨零ESG50",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00981A",
+   "name": "主動統一台股增長",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00981T",
+   "name": "平衡凱基雙核收息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00982D",
+   "name": "主動富邦動態入息",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00983D",
+   "name": "主動富邦複合收益",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "code": "00991B",
+   "name": "貝萊德A級公司債",
    "type": "息",
    "cash_dividend": null,
    "is_constituent": false,
@@ -387,7 +603,25 @@
    "type": "息",
    "cash_dividend": 0.8,
    "is_constituent": true,
-   "impact_points": 0.185
+   "impact_points": 0.177
+  },
+  {
+   "date": "2026-12-18",
+   "code": "00728",
+   "name": "第一金工業30",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2026-12-18",
+   "code": "00918",
+   "name": "大華優利高填息30",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
   },
   {
    "date": "2026-12-21",
@@ -405,7 +639,16 @@
    "type": "息",
    "cash_dividend": 1.8,
    "is_constituent": true,
-   "impact_points": 0.042
+   "impact_points": 0.04
+  },
+  {
+   "date": "2026-12-23",
+   "code": "00907",
+   "name": "永豐優息存股",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
   },
   {
    "date": "2026-12-30",
@@ -414,7 +657,7 @@
    "type": "息",
    "cash_dividend": 1.9,
    "is_constituent": true,
-   "impact_points": 0.09
+   "impact_points": 0.086
   }
  ]
 }
