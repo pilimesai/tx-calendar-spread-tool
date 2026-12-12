@@ -1,20 +1,16 @@
 {
- "generated_at": "2026-12-11T08:34:09+08:00",
+ "generated_at": "2026-12-12T08:46:21+08:00",
  "errors": [],
  "tx": {
-  "date": "20261210",
+  "date": "20261211",
   "near_month": "202612",
   "far_month": "202701",
-  "near_price": 38968.0,
-  "far_price": 39118.0,
-  "spread": 150.0,
-  "ma10_spread": 119.1,
+  "near_price": 36522.0,
+  "far_price": 36673.0,
+  "spread": 151.0,
+  "ma10_spread": 122.6,
   "ma10_days": 10,
   "recent_spreads": [
-   {
-    "date": "2026-11-27",
-    "spread": 116.0
-   },
    {
     "date": "2026-11-30",
     "spread": 101.0
@@ -50,41 +46,41 @@
    {
     "date": "2026-12-10",
     "spread": 150.0
+   },
+   {
+    "date": "2026-12-11",
+    "spread": 151.0
    }
   ]
  },
  "foreign": {
-  "date": "20261210",
-  "oi_net": -100001,
-  "net_short": 100001
+  "date": "20261211",
+  "oi_net": -96653,
+  "net_short": 96653
  },
  "trust": {
-  "date": "20261210",
-  "oi_net": 99181,
-  "net_long": 99181,
-  "prev_20d_date": "2026-11-12",
-  "prev_20d_net_long": 98901,
-  "change_20d": 280,
-  "change_20d_pct": 0.28,
+  "date": "20261211",
+  "oi_net": 94735,
+  "net_long": 94735,
+  "prev_20d_date": "2026-11-13",
+  "prev_20d_net_long": 99923,
+  "change_20d": -5188,
+  "change_20d_pct": -5.19,
   "trend_days": 20
  },
  "rate": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "source": "銀行公會 TAIBOR 1個月期",
   "taibor_1m": 1.604,
   "annual_rate_pct": 1.604
  },
  "taiex": {
-  "date": "2026-12-10",
-  "close": 38880.12,
-  "base_date": "2026-12-03",
-  "base_close": 42043.09,
-  "change_5d_pct": -7.52,
+  "date": "2026-12-11",
+  "close": 36814.39,
+  "base_date": "2026-12-04",
+  "base_close": 40963.46,
+  "change_5d_pct": -10.13,
   "recent_5d_changes": [
-   {
-    "date": "2026-12-04",
-    "change_5d_pct": 4.21
-   },
    {
     "date": "2026-12-07",
     "change_5d_pct": -5.43
@@ -100,14 +96,18 @@
    {
     "date": "2026-12-10",
     "change_5d_pct": -7.52
+   },
+   {
+    "date": "2026-12-11",
+    "change_5d_pct": -10.13
    }
   ]
  },
  "exdiv_meta": {
-  "taiex_close": 38880.12,
-  "total_market_cap_t": 127.58,
-  "divisor_b": 3.2814,
-  "constituent_count": 1090
+  "taiex_close": 36814.39,
+  "total_market_cap_t": 120.662,
+  "divisor_b": 3.2776,
+  "constituent_count": 1094
  },
  "exdiv": [
   {
@@ -126,7 +126,7 @@
    "type": "息",
    "cash_dividend": 7.000001,
    "is_constituent": true,
-   "impact_points": 55.32
+   "impact_points": 55.384
   },
   {
    "date": "2026-12-10",
@@ -178,7 +178,7 @@
    "code": "00936",
    "name": "台新永續高息中小",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.12,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -187,7 +187,7 @@
    "code": "00962",
    "name": "台新AI優息動能",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.02,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -214,7 +214,7 @@
    "code": "00881",
    "name": "國泰台灣科技龍頭",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 1.35,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -622,6 +622,15 @@
    "cash_dividend": 1.9,
    "is_constituent": true,
    "impact_points": 0.086
+  },
+  {
+   "date": "2026-12-30",
+   "code": "6831",
+   "name": "邁科",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "is_constituent": true,
+   "impact_points": 0.0
   },
   {
    "date": "2026-12-30",
