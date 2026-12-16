@@ -1,20 +1,16 @@
 {
- "generated_at": "2026-12-15T11:59:17+08:00",
+ "generated_at": "2026-12-16T11:06:11+08:00",
  "errors": [],
  "tx": {
-  "date": "20261214",
+  "date": "20261215",
   "near_month": "202612",
   "far_month": "202701",
-  "near_price": 37104.0,
-  "far_price": 37266.0,
-  "spread": 162.0,
-  "ma10_spread": 128.7,
+  "near_price": 35984.0,
+  "far_price": 36141.0,
+  "spread": 157.0,
+  "ma10_spread": 133.0,
   "ma10_days": 10,
   "recent_spreads": [
-   {
-    "date": "2026-12-01",
-    "spread": 114.0
-   },
    {
     "date": "2026-12-02",
     "spread": 120.0
@@ -50,22 +46,26 @@
    {
     "date": "2026-12-14",
     "spread": 162.0
+   },
+   {
+    "date": "2026-12-15",
+    "spread": 157.0
    }
   ]
  },
  "foreign": {
-  "date": "20261214",
-  "oi_net": -91932,
-  "net_short": 91932
+  "date": "20261215",
+  "oi_net": -93429,
+  "net_short": 93429
  },
  "trust": {
-  "date": "20261214",
-  "oi_net": 97075,
-  "net_long": 97075,
-  "prev_20d_date": "2026-11-16",
-  "prev_20d_net_long": 92406,
-  "change_20d": 4669,
-  "change_20d_pct": 5.05,
+  "date": "20261215",
+  "oi_net": 92265,
+  "net_long": 92265,
+  "prev_20d_date": "2026-11-17",
+  "prev_20d_net_long": 91226,
+  "change_20d": 1039,
+  "change_20d_pct": 1.14,
   "trend_days": 20
  },
  "rate": {
@@ -75,16 +75,12 @@
   "annual_rate_pct": 1.604
  },
  "taiex": {
-  "date": "2026-12-14",
-  "close": 37028.17,
-  "base_date": "2026-12-07",
-  "base_close": 38886.28,
-  "change_5d_pct": -4.78,
+  "date": "2026-12-15",
+  "close": 36102.06,
+  "base_date": "2026-12-08",
+  "base_close": 38976.81,
+  "change_5d_pct": -7.38,
   "recent_5d_changes": [
-   {
-    "date": "2026-12-08",
-    "change_5d_pct": -6.17
-   },
    {
     "date": "2026-12-09",
     "change_5d_pct": -6.35
@@ -100,34 +96,20 @@
    {
     "date": "2026-12-14",
     "change_5d_pct": -4.78
+   },
+   {
+    "date": "2026-12-15",
+    "change_5d_pct": -7.38
    }
   ]
  },
  "exdiv_meta": {
-  "taiex_close": 37028.17,
-  "total_market_cap_t": 121.348,
-  "divisor_b": 3.2772,
-  "constituent_count": 1090
+  "taiex_close": 36102.06,
+  "total_market_cap_t": 118.463,
+  "divisor_b": 3.2813,
+  "constituent_count": 1086
  },
  "exdiv": [
-  {
-   "date": "2026-12-11",
-   "code": "2236",
-   "name": "百達-KY",
-   "type": "權息",
-   "cash_dividend": 0.386678,
-   "is_constituent": true,
-   "impact_points": 0.007
-  },
-  {
-   "date": "2026-12-11",
-   "code": "6994",
-   "name": "富威電力",
-   "type": "息",
-   "cash_dividend": 0.6067,
-   "is_constituent": true,
-   "impact_points": 0.014
-  },
   {
    "date": "2026-12-14",
    "code": "00401A",
@@ -412,7 +394,7 @@
    "code": "00710B",
    "name": "復華彭博非投等債",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.39,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -421,7 +403,7 @@
    "code": "00711B",
    "name": "復華彭博新興債",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.2,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -430,7 +412,7 @@
    "code": "00712",
    "name": "復華富時不動產",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.195,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -439,7 +421,7 @@
    "code": "00929",
    "name": "復華台灣科技優息",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.38,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -475,7 +457,7 @@
    "code": "00728",
    "name": "第一金工業30",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 2.706,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -558,7 +540,7 @@
    "type": "息",
    "cash_dividend": 3.321435,
    "is_constituent": true,
-   "impact_points": 0.514
+   "impact_points": 0.513
   },
   {
    "date": "2026-12-23",
@@ -613,6 +595,15 @@
    "cash_dividend": 1.986552,
    "is_constituent": true,
    "impact_points": 0.012
+  },
+  {
+   "date": "2027-01-04",
+   "code": "00406A",
+   "name": "主動中信台灣收益",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
   }
  ]
 }
