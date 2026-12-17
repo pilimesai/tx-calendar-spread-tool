@@ -1,90 +1,86 @@
 {
- "generated_at": "2026-12-17T02:17:53+08:00",
+ "generated_at": "2026-12-17T22:33:59+08:00",
  "errors": [],
  "tx": {
-  "date": "20261216",
-  "near_month": "202612",
-  "far_month": "202701",
-  "near_price": 36826.0,
-  "far_price": 36914.0,
-  "spread": 88.0,
-  "ma10_spread": 129.8,
+  "date": "20261217",
+  "near_month": "202701",
+  "far_month": "202702",
+  "near_price": 38537.0,
+  "far_price": 38651.0,
+  "spread": 114.0,
+  "ma10_spread": 113.7,
   "ma10_days": 10,
   "recent_spreads": [
    {
-    "date": "2026-12-03",
-    "spread": 109.0
-   },
-   {
     "date": "2026-12-04",
-    "spread": 105.0
+    "spread": 141.0
    },
    {
     "date": "2026-12-07",
-    "spread": 104.0
+    "spread": 118.0
    },
    {
     "date": "2026-12-08",
-    "spread": 138.0
+    "spread": 107.0
    },
    {
     "date": "2026-12-09",
-    "spread": 134.0
+    "spread": 131.0
    },
    {
     "date": "2026-12-10",
-    "spread": 150.0
+    "spread": 74.0
    },
    {
     "date": "2026-12-11",
-    "spread": 151.0
+    "spread": 145.0
    },
    {
     "date": "2026-12-14",
-    "spread": 162.0
+    "spread": 72.0
    },
    {
     "date": "2026-12-15",
-    "spread": 157.0
+    "spread": 102.0
    },
    {
     "date": "2026-12-16",
-    "spread": 88.0
+    "spread": 133.0
+   },
+   {
+    "date": "2026-12-17",
+    "spread": 114.0
    }
   ]
  },
  "foreign": {
-  "date": "20261216",
-  "oi_net": -99571,
-  "net_short": 99571
+  "date": "20261217",
+  "oi_net": -101935,
+  "net_short": 101935
  },
  "trust": {
-  "date": "20261216",
-  "oi_net": 94826,
-  "net_long": 94826,
-  "prev_20d_date": "2026-11-18",
-  "prev_20d_net_long": 93573,
-  "change_20d": 1253,
-  "change_20d_pct": 1.34,
+  "date": "20261217",
+  "oi_net": 99776,
+  "net_long": 99776,
+  "prev_20d_date": "2026-11-19",
+  "prev_20d_net_long": 91791,
+  "change_20d": 7985,
+  "change_20d_pct": 8.7,
   "trend_days": 20
  },
  "rate": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "source": "銀行公會 TAIBOR 1個月期",
   "taibor_1m": 1.604,
   "annual_rate_pct": 1.604
  },
  "taiex": {
-  "date": "2026-12-16",
-  "close": 36866.52,
-  "base_date": "2026-12-09",
-  "base_close": 38633.29,
-  "change_5d_pct": -4.57,
+  "date": "2026-12-17",
+  "close": 38267.23,
+  "base_date": "2026-12-10",
+  "base_close": 38880.12,
+  "change_5d_pct": -1.58,
   "recent_5d_changes": [
-   {
-    "date": "2026-12-10",
-    "change_5d_pct": -7.52
-   },
    {
     "date": "2026-12-11",
     "change_5d_pct": -10.13
@@ -100,34 +96,20 @@
    {
     "date": "2026-12-16",
     "change_5d_pct": -4.57
+   },
+   {
+    "date": "2026-12-17",
+    "change_5d_pct": -1.58
    }
   ]
  },
  "exdiv_meta": {
-  "taiex_close": 36866.52,
-  "total_market_cap_t": 118.463,
-  "divisor_b": 3.2133,
-  "constituent_count": 1086
+  "taiex_close": 38267.23,
+  "total_market_cap_t": 120.807,
+  "divisor_b": 3.1569,
+  "constituent_count": 1094
  },
  "exdiv": [
-  {
-   "date": "2026-12-15",
-   "code": "00936",
-   "name": "台新永續高息中小",
-   "type": "息",
-   "cash_dividend": 0.12,
-   "is_constituent": false,
-   "impact_points": 0.0
-  },
-  {
-   "date": "2026-12-15",
-   "code": "00962",
-   "name": "台新AI優息動能",
-   "type": "息",
-   "cash_dividend": 0.02,
-   "is_constituent": false,
-   "impact_points": 0.0
-  },
   {
    "date": "2026-12-16",
    "code": "00404A",
@@ -432,7 +414,7 @@
    "type": "息",
    "cash_dividend": 3.5,
    "is_constituent": true,
-   "impact_points": 0.072
+   "impact_points": 0.073
   },
   {
    "date": "2026-12-17",
@@ -441,7 +423,7 @@
    "type": "息",
    "cash_dividend": 0.8,
    "is_constituent": true,
-   "impact_points": 0.181
+   "impact_points": 0.184
   },
   {
    "date": "2026-12-18",
@@ -466,7 +448,7 @@
    "code": "00713",
    "name": "元大台灣高息低波",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 1.25,
    "is_constituent": false,
    "impact_points": 0.0
   },
@@ -486,7 +468,7 @@
    "type": "息",
    "cash_dividend": 1.247762,
    "is_constituent": true,
-   "impact_points": 0.049
+   "impact_points": 0.05
   },
   {
    "date": "2026-12-22",
@@ -531,7 +513,7 @@
    "type": "息",
    "cash_dividend": 3.321435,
    "is_constituent": true,
-   "impact_points": 0.524
+   "impact_points": 0.533
   },
   {
    "date": "2026-12-23",
@@ -540,7 +522,7 @@
    "type": "息",
    "cash_dividend": 4.95238,
    "is_constituent": true,
-   "impact_points": 0.108
+   "impact_points": 0.11
   },
   {
    "date": "2026-12-23",
@@ -558,7 +540,7 @@
    "type": "息",
    "cash_dividend": 1.9,
    "is_constituent": true,
-   "impact_points": 0.088
+   "impact_points": 0.089
   },
   {
    "date": "2026-12-30",
@@ -567,7 +549,7 @@
    "type": "息",
    "cash_dividend": 5.0,
    "is_constituent": true,
-   "impact_points": 0.126
+   "impact_points": 0.128
   },
   {
    "date": "2026-12-30",
@@ -618,6 +600,33 @@
    "date": "2027-01-04",
    "code": "00984D",
    "name": "主動聯博全球非投",
+   "type": "息",
+   "cash_dividend": null,
+   "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2027-01-05",
+   "code": "3026",
+   "name": "禾伸堂",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "is_constituent": true,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2027-01-05",
+   "code": "4919",
+   "name": "新唐",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "is_constituent": true,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2027-01-06",
+   "code": "00946",
+   "name": "群益科技高息成長",
    "type": "息",
    "cash_dividend": null,
    "is_constituent": false,
