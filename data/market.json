@@ -1,20 +1,16 @@
 {
- "generated_at": "2026-12-22T23:15:52+08:00",
+ "generated_at": "2026-12-23T23:07:44+08:00",
  "errors": [],
  "tx": {
-  "date": "20261222",
+  "date": "20261223",
   "near_month": "202701",
   "far_month": "202702",
-  "near_price": 38926.0,
-  "far_price": 39093.0,
-  "spread": 167.0,
-  "ma10_spread": 124.2,
+  "near_price": 37364.0,
+  "far_price": 37528.0,
+  "spread": 164.0,
+  "ma10_spread": 127.5,
   "ma10_days": 10,
   "recent_spreads": [
-   {
-    "date": "2026-12-09",
-    "spread": 131.0
-   },
    {
     "date": "2026-12-10",
     "spread": 74.0
@@ -50,41 +46,41 @@
    {
     "date": "2026-12-22",
     "spread": 167.0
+   },
+   {
+    "date": "2026-12-23",
+    "spread": 164.0
    }
   ]
  },
  "foreign": {
-  "date": "20261222",
-  "oi_net": -105166,
-  "net_short": 105166
+  "date": "20261223",
+  "oi_net": -98603,
+  "net_short": 98603
  },
  "trust": {
-  "date": "20261222",
-  "oi_net": 100254,
-  "net_long": 100254,
-  "prev_20d_date": "2026-11-24",
-  "prev_20d_net_long": 98014,
-  "change_20d": 2240,
-  "change_20d_pct": 2.29,
+  "date": "20261223",
+  "oi_net": 96365,
+  "net_long": 96365,
+  "prev_20d_date": "2026-11-25",
+  "prev_20d_net_long": 100918,
+  "change_20d": -4553,
+  "change_20d_pct": -4.51,
   "trend_days": 20
  },
  "rate": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "source": "銀行公會 TAIBOR 1個月期",
-  "taibor_1m": 1.731,
-  "annual_rate_pct": 1.731
+  "taibor_1m": 1.73,
+  "annual_rate_pct": 1.73
  },
  "taiex": {
-  "date": "2026-12-22",
-  "close": 38667.49,
-  "base_date": "2026-12-15",
-  "base_close": 36102.06,
-  "change_5d_pct": 7.11,
+  "date": "2026-12-23",
+  "close": 37271.13,
+  "base_date": "2026-12-16",
+  "base_close": 36866.52,
+  "change_5d_pct": 1.1,
   "recent_5d_changes": [
-   {
-    "date": "2026-12-16",
-    "change_5d_pct": -4.57
-   },
    {
     "date": "2026-12-17",
     "change_5d_pct": -1.58
@@ -100,43 +96,20 @@
    {
     "date": "2026-12-22",
     "change_5d_pct": 7.11
+   },
+   {
+    "date": "2026-12-23",
+    "change_5d_pct": 1.1
    }
   ]
  },
  "exdiv_meta": {
-  "taiex_close": 38667.49,
-  "total_market_cap_t": 129.728,
-  "divisor_b": 3.355,
-  "constituent_count": 1097
+  "taiex_close": 37271.13,
+  "total_market_cap_t": 126.924,
+  "divisor_b": 3.4054,
+  "constituent_count": 1093
  },
  "exdiv": [
-  {
-   "date": "2026-12-21",
-   "code": "00713",
-   "name": "元大台灣高息低波",
-   "type": "息",
-   "cash_dividend": 1.25,
-   "is_constituent": false,
-   "impact_points": 0.0
-  },
-  {
-   "date": "2026-12-21",
-   "code": "1817",
-   "name": "凱撒衛",
-   "type": "息",
-   "cash_dividend": 1.8,
-   "is_constituent": true,
-   "impact_points": 0.039
-  },
-  {
-   "date": "2026-12-21",
-   "code": "5306",
-   "name": "桂盟",
-   "type": "息",
-   "cash_dividend": 1.247762,
-   "is_constituent": true,
-   "impact_points": 0.047
-  },
   {
    "date": "2026-12-22",
    "code": "1727",
@@ -180,7 +153,7 @@
    "type": "息",
    "cash_dividend": 3.321435,
    "is_constituent": true,
-   "impact_points": 0.502
+   "impact_points": 0.494
   },
   {
    "date": "2026-12-23",
@@ -189,7 +162,7 @@
    "type": "息",
    "cash_dividend": 4.95238,
    "is_constituent": true,
-   "impact_points": 0.103
+   "impact_points": 0.102
   },
   {
    "date": "2026-12-23",
@@ -207,7 +180,7 @@
    "type": "息",
    "cash_dividend": 1.9,
    "is_constituent": true,
-   "impact_points": 0.084
+   "impact_points": 0.083
   },
   {
    "date": "2026-12-30",
@@ -216,7 +189,7 @@
    "type": "息",
    "cash_dividend": 5.0,
    "is_constituent": true,
-   "impact_points": 0.12
+   "impact_points": 0.119
   },
   {
    "date": "2026-12-30",
@@ -279,7 +252,7 @@
    "type": "息",
    "cash_dividend": 24.5,
    "is_constituent": true,
-   "impact_points": 11.72
+   "impact_points": 11.546
   },
   {
    "date": "2027-01-05",
@@ -342,6 +315,15 @@
    "type": "息",
    "cash_dividend": null,
    "is_constituent": false,
+   "impact_points": 0.0
+  },
+  {
+   "date": "2027-01-19",
+   "code": "2025",
+   "name": "千興",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "is_constituent": true,
    "impact_points": 0.0
   }
  ]
