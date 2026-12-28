@@ -1,23 +1,16 @@
 {
- "generated_at": "2026-12-25T23:05:29+08:00",
- "errors": [
-  "tx_ma10: HTTP Error 403: Forbidden",
-  "trust_trend: HTTP Error 403: Forbidden"
- ],
+ "generated_at": "2026-12-29T02:06:02+08:00",
+ "errors": [],
  "tx": {
-  "date": "20261224",
+  "date": "20261228",
   "near_month": "202701",
   "far_month": "202702",
-  "near_price": 38287.0,
-  "far_price": 38434.0,
-  "spread": 147.0,
-  "ma10_spread": 134.8,
+  "near_price": 37983.0,
+  "far_price": 38155.0,
+  "spread": 172.0,
+  "ma10_spread": 137.5,
   "ma10_days": 10,
   "recent_spreads": [
-   {
-    "date": "2026-12-11",
-    "spread": 145.0
-   },
    {
     "date": "2026-12-14",
     "spread": 72.0
@@ -53,41 +46,41 @@
    {
     "date": "2026-12-24",
     "spread": 147.0
+   },
+   {
+    "date": "2026-12-28",
+    "spread": 172.0
    }
   ]
  },
  "foreign": {
-  "date": "20261224",
-  "oi_net": -99484,
-  "net_short": 99484
+  "date": "20261228",
+  "oi_net": -98632,
+  "net_short": 98632
  },
  "trust": {
-  "date": "20261224",
-  "oi_net": 98617,
-  "net_long": 98617,
-  "prev_20d_date": "2026-11-26",
-  "prev_20d_net_long": 104920,
-  "change_20d": -6303,
-  "change_20d_pct": -6.01,
+  "date": "20261228",
+  "oi_net": 98317,
+  "net_long": 98317,
+  "prev_20d_date": "2026-11-27",
+  "prev_20d_net_long": 104355,
+  "change_20d": -6038,
+  "change_20d_pct": -5.79,
   "trend_days": 20
  },
  "rate": {
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "source": "銀行公會 TAIBOR 1個月期",
   "taibor_1m": 1.73,
   "annual_rate_pct": 1.73
  },
  "taiex": {
-  "date": "2026-12-24",
-  "close": 38040.02,
-  "base_date": "2026-12-17",
-  "base_close": 38267.23,
-  "change_5d_pct": -0.59,
+  "date": "2026-12-28",
+  "close": 37870.34,
+  "base_date": "2026-12-18",
+  "base_close": 38437.38,
+  "change_5d_pct": -1.48,
   "recent_5d_changes": [
-   {
-    "date": "2026-12-18",
-    "change_5d_pct": 4.41
-   },
    {
     "date": "2026-12-21",
     "change_5d_pct": 6.73
@@ -103,79 +96,20 @@
    {
     "date": "2026-12-24",
     "change_5d_pct": -0.59
+   },
+   {
+    "date": "2026-12-28",
+    "change_5d_pct": -1.48
    }
   ]
  },
  "exdiv_meta": {
-  "taiex_close": 38040.02,
+  "taiex_close": 37870.34,
   "total_market_cap_t": 124.879,
-  "divisor_b": 3.2828,
+  "divisor_b": 3.2975,
   "constituent_count": 1092
  },
  "exdiv": [
-  {
-   "date": "2026-12-22",
-   "code": "1727",
-   "name": "中華化",
-   "type": "權",
-   "cash_dividend": 0.0,
-   "is_constituent": true,
-   "impact_points": 0.0
-  },
-  {
-   "date": "2026-12-22",
-   "code": "4562",
-   "name": "穎漢",
-   "type": "權",
-   "cash_dividend": 0.0,
-   "is_constituent": true,
-   "impact_points": 0.0
-  },
-  {
-   "date": "2026-12-22",
-   "code": "6924",
-   "name": "榮惠-KY創",
-   "type": "權",
-   "cash_dividend": 0.0,
-   "is_constituent": true,
-   "impact_points": 0.0
-  },
-  {
-   "date": "2026-12-23",
-   "code": "00907",
-   "name": "永豐優息存股",
-   "type": "息",
-   "cash_dividend": 0.268,
-   "is_constituent": false,
-   "impact_points": 0.0
-  },
-  {
-   "date": "2026-12-23",
-   "code": "2474",
-   "name": "可成",
-   "type": "息",
-   "cash_dividend": 3.321435,
-   "is_constituent": true,
-   "impact_points": 0.513
-  },
-  {
-   "date": "2026-12-23",
-   "code": "2753",
-   "name": "八方雲集",
-   "type": "息",
-   "cash_dividend": 4.95238,
-   "is_constituent": true,
-   "impact_points": 0.106
-  },
-  {
-   "date": "2026-12-23",
-   "code": "5434",
-   "name": "崇越",
-   "type": "權",
-   "cash_dividend": 0.0,
-   "is_constituent": true,
-   "impact_points": 0.0
-  },
   {
    "date": "2026-12-30",
    "code": "1707",
@@ -183,7 +117,7 @@
    "type": "息",
    "cash_dividend": 1.9,
    "is_constituent": true,
-   "impact_points": 0.086
+   "impact_points": 0.085
   },
   {
    "date": "2026-12-30",
@@ -192,7 +126,7 @@
    "type": "息",
    "cash_dividend": 5.0,
    "is_constituent": true,
-   "impact_points": 0.123
+   "impact_points": 0.122
   },
   {
    "date": "2026-12-30",
@@ -255,7 +189,7 @@
    "type": "息",
    "cash_dividend": 24.5,
    "is_constituent": true,
-   "impact_points": 11.978
+   "impact_points": 11.924
   },
   {
    "date": "2027-01-05",
